@@ -52,7 +52,19 @@
       function showplayer()
       {        
         n1 = Math.ceil(Math.random()*13)
-        player.src = "assets/poker/" + n1 + ".gif"        
+        player.src = "assets/poker/" + n1 + ".gif"
+        if(n1>n2)
+        {
+          document.getElementById("score").innerHTML = "玩家贏"
+        }    
+        else if(n1==n2)
+        {
+          document.getElementById("score").innerHTML = "平手"
+        }   
+        else
+        {
+          document.getElementById("score").innerHTML = "莊家贏"
+        }        
       }
       var n1,n2;
       function showhost()
