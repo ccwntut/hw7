@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     
     <!--====== Title ======-->
-    <title>Smash - Bootstrap Business Template</title>
+    <title>陳擎文</title>
     
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,6 +30,49 @@
     
     <!--====== Style CSS ======-->
     <link rel="stylesheet" href="assets/css/style.css">
+
+    <script>
+      function show1()
+      {
+        t1.value = Math.random()
+      }
+      function show2()
+      {        
+        t2.value = Math.ceil(Math.random()*10)
+      }
+      function show3()
+      {        
+        t3.value = Math.floor(Math.random()*10) + 1
+      }
+      function show4()
+      {        
+        n1 = Math.ceil(Math.random()*13)
+        img1.src = "assets/poker/" + n1 + ".gif"
+      }
+      function showplayer()
+      {        
+        n1 = Math.ceil(Math.random()*13)
+        player.src = "assets/poker/" + n1 + ".gif"        
+      }
+      var n1,n2;
+      function showhost()
+      {        
+        n2 = Math.ceil(Math.random()*13)
+        host.src = "assets/poker/" + n2 + ".gif" 
+        if(n1>n2)
+        {
+          document.getElementById("score").innerHTML = "玩家贏"
+        }    
+        else if(n1==n2)
+        {
+          document.getElementById("score").innerHTML = "平手"
+        }   
+        else
+        {
+          document.getElementById("score").innerHTML = "莊家贏"
+        }
+      }
+    </script>
     
 </head>
 
@@ -79,13 +122,12 @@
 
                         <div class="collapse navbar-collapse sub-menu-bar" id="navbarTwo">
                             <ul class="navbar-nav m-auto">
-                                <li class="nav-item active"><a class="page-scroll" href="#home">home</a></li>
-                                <li class="nav-item"><a class="page-scroll" href="#services">Services</a></li>
-                                <li class="nav-item"><a class="page-scroll" href="#portfolio">Portfolio</a></li>
-                                <li class="nav-item"><a class="page-scroll" href="#pricing">Pricing</a></li>
-                                <li class="nav-item"><a class="page-scroll" href="#about">About</a></li>
-								<li class="nav-item"><a class="page-scroll" href="#team">Team</a></li>
-                                <li class="nav-item"><a class="page-scroll" href="#contact">Contact</a></li>
+                                <li class="nav-item active"><a class="page-scroll" href="#home">首頁</a></li>
+                                <li class="nav-item"><a class="page-scroll" href="#services">第1題</a></li>
+                                <li class="nav-item"><a class="page-scroll" href="#portfolio">第2題</a></li>
+                                <li class="nav-item"><a class="page-scroll" href="#pricing">第3題</a></li>
+                                <li class="nav-item"><a class="page-scroll" href="#about">第4題</a></li>
+								                
                             </ul>
                         </div>
                         
@@ -198,7 +240,26 @@
             <div class="row justify-content-center">
                 <div class="col-lg-6 col-md-10">
                     <div class="section-title text-center pb-10">
-                        <h3 class="title">Our Services</h3>
+                        <h3 class="title">隨機亂數</h3>
+                        <hr>
+                        <div class="container">
+                          <div class="row">
+                            <button onclick="show1()" class="btn btn-danger col-5">產生0～1之間亂數</button>
+                            <input id="t1" type="text" class="col-6 offset-1">  
+                          </div>
+                          <div class="row mt-1">
+                            <button onclick="show2()" class="btn btn-primary col-5">產生1～10之間亂數(1)</button>
+                            <input id="t2" type="text" class="col-6 offset-1">  
+                          </div>
+                          <div class="row mt-1">
+                            <button onclick="show3()" class="btn btn-success col-5">產生1～10之間亂數(2)</button>
+                            <input id="t3" type="text" class="col-6 offset-1">  
+                          </div>
+                        </div>
+
+                        
+
+
                         <p class="text">Stop wasting time and money designing and managing a website that doesn’t get results. Happiness guaranteed!</p>
                     </div> <!-- row -->
                 </div>
@@ -262,7 +323,13 @@
     <div class="row justify-content-center">
       <div class="col-lg-6 col-md-10">
         <div class="section-title text-center pb-10">
-          <h3 class="title">Featured Works</h3>
+          <h3 class="title">抽撲克牌</h3>
+          <p>(副檔名必須改成小寫.gif，因為google雲端無法顯示大寫副檔名圖片)</p>
+          <hr>
+          <img onclick="show4()"  id="img1" src="assets/poker/0.gif" alt="這是一張撲克牌圖片">
+
+
+
           <p class="text">Stop wasting time and money designing and managing a website that doesn’t get results. Happiness guaranteed!</p>
         </div>
       </div>
@@ -404,7 +471,22 @@
             <div class="row justify-content-center">
                 <div class="col-lg-6 col-md-10">
                     <div class="section-title text-center pb-25">
-                        <h3 class="title">Pricing Plans</h3>
+                        <h3 class="title">玩家莊家比撲克牌</h3>
+                        <p>(副檔名必須改成小寫.gif)</p>
+                        <hr>
+                        <div class="row">
+                          <img id="player" onclick="showplayer()" class="col-3 offset-1" src="assets/poker/0.gif">
+                          <img id="host" onclick="showhost()" class="col-3 offset-4" src="assets/poker/0.gif">
+                        </div>
+                        <div class="row">
+                          <label class="col-3 offset-1 bg-warning">玩家</label>
+                          <h3 id="score" class="col-3 offset-1 text-danger"></h3>
+                          <label class="col-3 bg-warning">莊家</label>
+                        </div>
+
+
+
+
                         <p class="text">Stop wasting time and money designing and managing a website that doesn’t get results. Happiness guaranteed!</p>
                     </div> <!-- section title -->
                 </div>
@@ -486,9 +568,30 @@
       <div class=col-lg-5>
         <div class="faq-content mt-45">
           <div class=about-title>
-            <h6 class=sub-title>A Little More About Us</h6>
-            <h4 class=title>Frequently Asked Questions <br>
-              About Our Site</h4>
+            <h6 class=sub-title>折疊訊息</h6>
+            <h4 class=title>製作多個折疊訊息</h4>
+            <hr>
+            <p>
+              <a class="btn btn-primary" data-toggle="collapse" href="#collapseExample1" role="button" aria-expanded="false" aria-controls="collapseExample1">
+                台灣人口數？
+              </a>
+              <a class="btn btn-primary" data-toggle="collapse" href="#collapseExample2" role="button" aria-expanded="false" aria-controls="collapseExample2">
+                全球人口數？
+              </a>
+            </p>
+            <div class="collapse" id="collapseExample1">
+              <div class="card card-body">
+                台灣人口有2300萬人
+              </div>
+            </div>
+            <div class="collapse" id="collapseExample2">
+              <div class="card card-body">
+                全球人口數有83億人
+              </div>
+            </div>
+
+
+
           </div>
           <div class=about-accordion>
             <div class=accordion id=accordionExample>
@@ -829,7 +932,9 @@
                         <span class="mail">support@domain.com</span>
                     </div>
                     <div class="copyright text-center mt-35">
-                        <p class="text"><a target="_blank" href="http://www.mobanwang.com/" title="网页模板">网页模板</a> and <a target="_blank" href="http://www.mobanwang.com/" title="模板王">模板王</a> </p>
+                        <p class="text">
+                            版權所有，2023 by 陳擎文   
+                        </p>
                     </div> <!--  copyright -->
                 </div>
             </div> <!-- row -->
